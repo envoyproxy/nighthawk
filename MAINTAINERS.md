@@ -46,6 +46,19 @@ integrates cleanly with Nighthawk and create a Github branch with that
 integration ready to merge. If it encounters a non-trivial Envoy commit
 integration, it will prompt the user to resolve any errors before proceeding.
 
+Before running the script, sync your local repository with the latest
+`upstream/main` so that you execute the latest version of
+`tools/nighthawk_envoy_updater.py` (otherwise you may run an outdated version
+of the script even though it syncs the repository during execution):
+
+```bash
+git checkout main
+git fetch upstream
+git merge upstream/main
+```
+
+Then run the script:
+
 ```bash
 ./tools/nighthawk_envoy_updater.py \
   --nighthawk_dir ~/my_local_nighthawk_git_repo \
