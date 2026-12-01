@@ -1,5 +1,5 @@
 # Envoy commit to use
-ENVOY_COMMIT = "d4c3cc20b90abc760999d983aa8fed49e489790c"
+ENVOY_COMMIT = "1183327a28af4056108ad50240cf86eb410ea609"
 
 module(
     name = "nighthawk",
