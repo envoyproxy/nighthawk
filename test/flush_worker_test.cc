@@ -134,14 +134,14 @@ TEST_F(FlushWorkerTest, WorkerFlushStatsPeriodically) {
 
   expectDispatcherRun();
   // Check flush() is called kNumTimerLoops times in simulateTimerLoop().
-  EXPECT_CALL(*sink_, flush(_)).Times(kNumTimerLoops);
+  EXPECT_CALL(*sink_, flush(_, _)).Times(kNumTimerLoops);
 
   worker.start();
   worker.waitForCompletion();
   thread.join();
   // Stats flush should happen exactly once as the final flush is done in
   // FlushWorkerImpl::shutdownThread().
-  EXPECT_CALL(*sink_, flush(_));
+  EXPECT_CALL(*sink_, flush(_, _));
   worker.shutdown();
 }
 
@@ -158,7 +158,7 @@ TEST_F(FlushWorkerTest, FinalFlush) {
   worker.waitForCompletion();
   // Stats flush should happen exactly once as the final flush is done in
   // FlushWorkerImpl::shutdownThread().
-  EXPECT_CALL(*sink_, flush(_));
+  EXPECT_CALL(*sink_, flush(_, _));
   worker.shutdown();
 }
 
