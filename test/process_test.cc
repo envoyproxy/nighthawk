@@ -60,9 +60,10 @@ public:
   FakeStatsSink() { numFlushes = 0; }
 
   // Envoy::Stats::Sink
-  void flush(Envoy::Stats::MetricSnapshot&) override { numFlushes++; }
+  void flush(Envoy::Stats::MetricSnapshot&, Envoy::Stats::TagSpan) override { numFlushes++; }
 
-  void onHistogramComplete(const Envoy::Stats::Histogram&, uint64_t) override {}
+  void onHistogramComplete(const Envoy::Stats::Histogram&, uint64_t,
+                           Envoy::Stats::TagSpan) override {}
 };
 
 // FakeStatsSinkFactory creates FakeStatsSink.
