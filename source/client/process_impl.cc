@@ -195,6 +195,10 @@ public:
 
   Envoy::Config::XdsManager& xdsManager() override { return server_.xdsManager(); };
 
+  Envoy::Config::WorkerConfigUpdateNotifier& workerConfigUpdateNotifier() override {
+    PANIC("NighthawkServerFactoryContext::workerConfigUpdateNotifier not implemented");
+  }
+
   Envoy::Http::HttpServerPropertiesCacheManager& httpServerPropertiesCacheManager() override {
     return server_.httpServerPropertiesCacheManager();
   }
