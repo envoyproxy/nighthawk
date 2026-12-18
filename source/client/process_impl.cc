@@ -608,8 +608,8 @@ ProcessImpl::ProcessImpl(const Options& options, Envoy::Event::TimeSystem& time_
 
       grpc_context_(store_root_.symbolTable()),
       singleton_manager_(std::make_unique<Envoy::Singleton::ManagerImpl>()),
-      access_log_manager_(std::chrono::milliseconds(1000), 0, *api_, *dispatcher_, access_log_lock_,
-                          store_root_),
+      access_log_manager_(std::chrono::milliseconds(1000), 0, 0, *api_, *dispatcher_,
+                          access_log_lock_, store_root_),
       dns_resolver_factory_(dns_resolver_factory),
       typed_dns_resolver_config_(std::move(typed_dns_resolver_config)),
       init_watcher_("Nighthawk", []() {}),
