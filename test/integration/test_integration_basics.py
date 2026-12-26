@@ -44,7 +44,7 @@ def test_http_h1(http_test_server_fixture):
   asserts.assertCounterGreaterEqual(counters, "upstream_cx_tx_bytes_total", 500)
   asserts.assertCounterGreaterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
 
   global_histograms = http_test_server_fixture.getNighthawkGlobalHistogramsbyIdFromJson(parsed_json)
   asserts.assertEqual(int(global_histograms["benchmark_http_client.response_body_size"]["count"]),
@@ -191,7 +191,7 @@ def test_http_h2(http_test_server_fixture):
   asserts.assertCounterGreaterEqual(counters, "upstream_cx_tx_bytes_total", 403)
   asserts.assertCounterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
   asserts.assertGreaterEqual(len(counters), 12)
 
 
@@ -234,7 +234,7 @@ def test_connect_tunneling(tunneling_connect_test_server_fixture, tunnel_protoco
   asserts.assertCounterGreaterEqual(counters, "upstream_cx_tx_bytes_total", 403)
   asserts.assertCounterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
   asserts.assertGreaterEqual(len(counters), 12)
 
   # Do H1 as underlying protocol
@@ -251,7 +251,7 @@ def test_connect_tunneling(tunneling_connect_test_server_fixture, tunnel_protoco
   asserts.assertCounterGreaterEqual(counters, "upstream_cx_tx_bytes_total", 500)
   asserts.assertCounterGreaterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
 
   global_histograms = tunneling_connect_test_server_fixture.getNighthawkGlobalHistogramsbyIdFromJson(
       parsed_json)
@@ -318,7 +318,7 @@ def test_connect_udp_tunneling(tunneling_connect_udp_test_server_fixture):
   asserts.assertCounterEqual(counters, "upstream_cx_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
 
   return
 
@@ -368,7 +368,7 @@ def test_https_h1(https_test_server_fixture):
   asserts.assertCounterEqual(counters, "ssl.handshake", 1)
   asserts.assertCounterEqual(counters, "ssl.sigalgs.rsa_pss_rsae_sha256", 1)
   asserts.assertCounterEqual(counters, "ssl.versions.TLSv1.3", 1)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
   asserts.assertEqual(len(counters), 17)
 
   server_stats = https_test_server_fixture.getTestServerStatisticsJson()
@@ -405,7 +405,7 @@ def test_https_h2(https_test_server_fixture):
   asserts.assertCounterEqual(counters, "ssl.handshake", 1)
   asserts.assertCounterEqual(counters, "ssl.sigalgs.rsa_pss_rsae_sha256", 1)
   asserts.assertCounterEqual(counters, "ssl.versions.TLSv1.3", 1)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
   asserts.assertEqual(len(counters), 18)
 
 
@@ -460,7 +460,7 @@ def test_h3_quic(quic_test_server_fixture):
   asserts.assertCounterEqual(counters, "upstream_cx_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_pending_total", 1)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 1)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 1)
 
 
 def test_h3_quic_with_custom_upstream_bind_configuration(quic_test_server_fixture):
@@ -826,7 +826,7 @@ def test_multiple_listener_on_backend(http_test_server_fixture):
   asserts.assertCounterGreater(counters, "upstream_cx_rx_bytes_total", 0)
   asserts.assertCounterGreater(counters, "upstream_cx_tx_bytes_total", 0)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 5)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 5)
   for parsed_server_json in http_test_server_fixture.getAllTestServerStatisticsJsons():
     single_2xx = http_test_server_fixture.getServerStatFromJson(
         parsed_server_json, "http.ingress_http.downstream_rq_2xx")
@@ -861,7 +861,7 @@ def test_multiple_backends_http_h1(multi_http_test_server_fixture):
   asserts.assertCounterGreater(counters, "upstream_cx_rx_bytes_total", 0)
   asserts.assertCounterGreater(counters, "upstream_cx_tx_bytes_total", 0)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 3)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 3)
   for parsed_server_json in multi_http_test_server_fixture.getAllTestServerStatisticsJsons():
     single_2xx = multi_http_test_server_fixture.getServerStatFromJson(
         parsed_server_json, "http.ingress_http.downstream_rq_2xx")
@@ -898,7 +898,7 @@ def test_multiple_backends_https_h1(multi_https_test_server_fixture):
   asserts.assertCounterGreaterEqual(counters, "upstream_rq_pending_total", 3)
   asserts.assertCounterGreater(counters, "upstream_cx_tx_bytes_total", 0)
   asserts.assertCounterEqual(counters, "upstream_rq_total", 25)
-  asserts.assertCounterEqual(counters, "default.total_match_count", 3)
+  asserts.assertCounterEqual(counters, "transport_socket.default.match_total", 3)
   for parsed_server_json in multi_https_test_server_fixture.getAllTestServerStatisticsJsons():
     single_2xx = multi_https_test_server_fixture.getServerStatFromJson(
         parsed_server_json, "http.ingress_http.downstream_rq_2xx")
