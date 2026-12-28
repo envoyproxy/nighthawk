@@ -1,5 +1,5 @@
 # Envoy commit to use
-ENVOY_COMMIT = "d1a1412e6cf8e180c786ee04e2294492b807fd0b"
+ENVOY_COMMIT = "3354616d0acbf2f9c40654978d1c12bef4be5b10"
 
 module(
     name = "nighthawk",
@@ -15,14 +15,14 @@ bazel_dep(name = "envoy_api", version = "1.41.0-dev")
 bazel_dep(name = "rules_cc", version = "0.2.31")
 bazel_dep(name = "rules_python", version = "2.5.2")
 bazel_dep(name = "protobuf", version = "37.0-rc3.bcr.envoy")
-bazel_dep(name = "proxy-wasm-cpp-host", version = "0.0.0-260704-f2db56a.envoy.1")
+bazel_dep(name = "proxy-wasm-cpp-host", version = "0.0.0-260704-f2db56a.envoy.2")
 bazel_dep(name = "googleurl", version = "0.0.0-221103-dd4080f.envoy.1")
 bazel_dep(name = "rules_rust", version = "0.74.0.envoy.1")
-bazel_dep(name = "grpc", version = "1.83.0.envoy")
+bazel_dep(name = "grpc", version = "1.84.0.envoy")
 bazel_dep(name = "librdkafka", version = "2.15.0.bcr.1")
 bazel_dep(name = "quiche", version = "0.0.0-261214-0702d55.envoy")
 bazel_dep(name = "toolchains_llvm", version = "1.9.1.envoy")
-bazel_dep(name = "envoy_toolshed", version = "0.5.31.envoy")
+bazel_dep(name = "envoy_toolshed", version = "0.5.32.envoy")
 bazel_dep(name = "zlib-ng", version = "2.3.3.bcr.2")
 bazel_dep(name = "googletest", version = "1.18.0.bcr.1")
 bazel_dep(name = "googleapis", version = "0.0.0-20261126-fc38bc19")
@@ -103,12 +103,12 @@ single_version_override(
 
 single_version_override(
     module_name = "boringssl",
-    version = "0.20260929.0",
+    version = "0.20261208.0",
 )
 
 single_version_override(
     module_name = "openssl",
-    version = "3.5.9.bcr.1",
+    version = "3.5.10.bcr.1",
 )
 
 ####################################################################################
